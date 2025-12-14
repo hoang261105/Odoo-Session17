@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="library_book_tree_view" model="ir.ui.view">
+        <field name="name">library.book.tree</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <tree string="Library Books"
+                  decoration-success="pages &gt; 150"
+                  decoration-info="pages &gt;= 50 and pages &lt;= 150"
+                  decoration-danger="pages &lt; 50">
+                
+                <field name="title" string="Tên sách"/>
+                <field name="pages" string="Số trang"/>
+
+                <!-- Hiển thị summary đẹp, không hiện HTML -->
+                <field name="summary" 
+                       widget="text" 
+                       string="Tóm tắt"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="library_book_action" model="ir.actions.act_window">
+        <field name="name">Library Books</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="library_menu_root" name="Library"/>
+    <menuitem id="library_book_menu"
+              name="Books"
+              parent="library_menu_root"
+              action="library_book_action"/>
+
+</odoo>

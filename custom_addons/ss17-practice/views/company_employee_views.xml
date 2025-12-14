@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- TREE VIEW -->
+    <record id="company_employee_tree_view" model="ir.ui.view">
+        <field name="name">company.employee.tree</field>
+        <field name="model">company.employee</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="position"/>
+                <field name="is_active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="company_employee_form_view" model="ir.ui.view">
+        <field name="name">company.employee.form</field>
+        <field name="model">company.employee</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="position"/>
+                        <field name="is_active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="company_employee_action" model="ir.actions.act_window">
+        <field name="name">Employees</field>
+        <field name="res_model">company.employee</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- APP MENU (TABBAR) -->
+    <menuitem
+        id="company_menu_root"
+        name="Company"
+        action="company_employee_action"
+        sequence="20"/>
+
+</odoo>
